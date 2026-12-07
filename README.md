@@ -32,5 +32,6 @@ murendeni-mulaudzi/
 
 ## Contact
 
+- Email: [khorodev@gmail.com](mailto:khorodev@gmail.com)
 - LinkedIn: [linkedin.com/in/khoro-dev](https://www.linkedin.com/in/khoro-dev)
 - GitHub: [github.com/Khoro2001](https://github.com/Khoro2001)

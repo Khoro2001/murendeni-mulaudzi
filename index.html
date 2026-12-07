@@ -203,6 +203,8 @@ h2 .dim{color:var(--faint)}
 .cta .btns{justify-content:center}
 .term{display:inline-block;margin-bottom:26px;font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted);padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
 .term b{color:var(--mint);font-weight:500}
+.mail{display:inline-block;margin-top:22px;font-family:"Geist Mono",monospace;font-size:.9rem;color:var(--muted);border-bottom:1px dashed var(--line2);padding-bottom:2px;transition:.2s}
+.mail:hover{color:var(--mint);border-color:var(--mint)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:34px 0 50px;color:var(--faint);font-family:"Geist Mono",monospace;font-size:.76rem;border-top:1px solid var(--line);margin-top:60px}
 
 
@@ -375,13 +377,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <div class="cta panel reveal">
       <div class="term">$ hire --role <b>"junior data engineer"</b> --remote</div>
       <h2>Let's build your <span style="color:var(--mint)">data platform.</span></h2>
-      <p class="lead">Open to junior data engineer, analytics engineer and BI roles. LinkedIn is the fastest way to reach me.</p>
+      <p class="lead">Open to junior data engineer, analytics engineer and BI roles. Email me or send a message on LinkedIn.</p>
       <div class="btns">
-        <a class="btn primary" href="https://www.linkedin.com/in/khoro-dev" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        <a class="btn primary" href="mailto:khorodev@gmail.com?subject=Data%20engineering%20role">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/khoro-dev" target="_blank" rel="noopener">Message me on LinkedIn</a>
         <a class="btn" href="https://github.com/Khoro2001" target="_blank" rel="noopener">Browse GitHub</a>
       </div>
+      <a class="mail mono" href="mailto:khorodev@gmail.com">khorodev@gmail.com</a>
     </div>
-    <footer><span>© <span id="yr"></span> Murendeni Mulaudzi</span><span>built with three.js · hosted on GitHub Pages</span></footer>
+    <footer><span>© <span id="yr"></span> Murendeni Mulaudzi</span><span><a href="mailto:khorodev@gmail.com">khorodev@gmail.com</a> · built with three.js · hosted on GitHub Pages</span></footer>
   </section>
 </main>
 
