@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Murendeni Mulaudzi · Data Engineer</title>
+<meta name="description" content="Murendeni Mulaudzi: Junior Data Engineer and Microsoft Certified Azure Data Engineer Associate. 11 live data, BI and DevOps projects built on real data.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:title" content="Murendeni Mulaudzi · Data Engineer">
+<meta property="og:description" content="Pipelines, warehouses, real-time streaming and self-healing platforms. 11 live projects on real data.">
+<meta property="og:image" content="assets/murendeni.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2368e1fd'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%2305060f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='url(%23g)'%3EMM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060f;
+  --ink:#eef1ff;
+  --muted:#9aa3c7;
+  --faint:#5d6690;
+  --cyan:#68e1fd;
+  --violet:#a78bfa;
+  --pink:#f472b6;
+  --lime:#a3e635;
+  --glass:rgba(255,255,255,.06);
+  --glass-2:rgba(255,255,255,.10);
+  --edge:rgba(255,255,255,.16);
+  --radius:28px;
+  --mx:50%; --my:50%;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--violet);color:#05060f}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ---------- 3D canvas + ambient ---------- */
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:-1;filter:blur(80px);opacity:.55;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+.aurora span:nth-child(1){width:46vw;height:46vw;left:5%;top:10%;background:#3b2cff}
+.aurora span:nth-child(2){width:38vw;height:38vw;right:4%;top:30%;background:#0ea5e9;animation-delay:-7s}
+.aurora span:nth-child(3){width:34vw;height:34vw;left:35%;bottom:-5%;background:#c026d3;animation-delay:-14s}
+@keyframes drift{to{transform:translate3d(6vw,-5vh,0) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:2}
+
+/* ---------- liquid glass ---------- */
+.glass{
+  position:relative;isolation:isolate;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    inset 0 0 24px rgba(255,255,255,.04),
+    0 24px 60px -20px rgba(0,0,0,.65);
+}
+/* refractive rim */
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:-1;
+  background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 30%,rgba(104,225,253,.25) 60%,rgba(167,139,250,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+/* specular sheen that follows the pointer */
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 45%);
+  opacity:0;transition:opacity .4s;
+}
+.glass:hover::after{opacity:1}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;
+  display:flex;align-items:center;gap:6px;padding:8px 8px 8px 18px;border-radius:999px;
+  width:min(920px,calc(100% - 24px));justify-content:space-between;
+}
+.brand{font-family:"Space Grotesk";font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.nav ul{display:flex;list-style:none;gap:2px}
+.nav ul a{display:block;padding:8px 14px;border-radius:999px;font-size:.9rem;color:var(--muted);transition:.25s}
+.nav ul a:hover,.nav ul a.active{color:var(--ink);background:rgba(255,255,255,.08)}
+.nav .cta{padding:9px 18px;border-radius:999px;font-weight:600;font-size:.9rem;color:#05060f;
+  background:linear-gradient(120deg,var(--cyan),var(--violet));box-shadow:0 0 24px -4px rgba(104,225,253,.6)}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* ---------- layout ---------- */
+section{padding:120px 24px;max-width:1180px;margin:0 auto}
+.eyebrow{font-family:"JetBrains Mono";font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1,h2,h3{font-family:"Space Grotesk";line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:18px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:640px}
+.grad{background:linear-gradient(100deg,var(--cyan),var(--violet) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.25fr .9fr;align-items:center;gap:40px;padding-top:140px}
+.hero h1{font-size:clamp(3rem,8.4vw,7rem);font-weight:700}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.role{margin:26px 0 30px;font-size:1.2rem;color:var(--muted);max-width:560px}
+.role b{color:var(--ink);font-weight:600}
+.typed{font-family:"JetBrains Mono";color:var(--cyan)}
+.typed::after{content:"▍";animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{color:#05060f;background:linear-gradient(120deg,var(--cyan),var(--violet));box-shadow:0 12px 40px -10px rgba(104,225,253,.7)}
+.btn.ghost{border-radius:999px}
+.btn svg{width:18px;height:18px}
+
+.portrait-wrap{perspective:1200px;justify-self:center}
+.portrait{
+  width:min(380px,78vw);aspect-ratio:1;border-radius:50%;padding:14px;transform-style:preserve-3d;
+  transition:transform .2s ease-out;animation:float 7s ease-in-out infinite;
+}
+@keyframes float{50%{translate:0 -14px}}
+.portrait .ph{width:100%;height:100%;border-radius:50%;overflow:hidden;transform:translateZ(40px);
+  box-shadow:0 30px 80px -20px rgba(104,225,253,.45),0 0 0 1px rgba(255,255,255,.2)}
+.portrait .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.orbit{position:absolute;inset:-26px;border-radius:50%;border:1px dashed rgba(255,255,255,.18);animation:spin 30s linear infinite}
+.orbit b{position:absolute;top:50%;left:-7px;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+@keyframes spin{to{rotate:360deg}}
+.chip-float{position:absolute;padding:10px 14px;border-radius:16px;font-size:.82rem;font-weight:600;display:flex;gap:8px;align-items:center;transform:translateZ(90px);white-space:nowrap}
+.chip-float small{display:block;color:var(--muted);font-weight:500;font-size:.72rem}
+.chip-float.a{top:6%;right:-12%}
+.chip-float.b{bottom:8%;left:-14%}
+.chip-float .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#0078d4,#50e6ff);font-size:.9rem}
+.chip-float.b .dot{background:linear-gradient(135deg,var(--lime),#22c55e)}
+.scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-family:"JetBrains Mono";font-size:.72rem;letter-spacing:.2em;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--cyan),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:left;padding-top:120px}
+  .portrait-wrap{order:-1;justify-self:start}
+  .portrait{width:200px;padding:8px}
+  .chip-float{display:none}
+  .scroll-cue{display:none}
+}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:28px;gap:8px;margin-top:-40px}
+.stat{padding:10px 18px;border-left:1px solid rgba(255,255,255,.08)}
+.stat:first-child{border:0}
+.stat b{font-family:"Space Grotesk";font-size:clamp(2rem,4vw,3rem);display:block;line-height:1}
+.stat span{color:var(--muted);font-size:.9rem}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border:0}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.about-card{padding:36px}
+.about-card p{color:var(--muted);margin-bottom:14px}
+.about-card p b{color:var(--ink)}
+.facts{list-style:none;display:grid;gap:12px;margin-top:8px}
+.facts li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.facts li em{font-style:normal;font-size:1.3rem}
+.facts li small{display:block;color:var(--muted)}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+
+/* ---------- projects ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 34px}
+.filters button{font:inherit;font-size:.88rem;color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);transition:.25s}
+.filters button.on,.filters button:hover{color:#05060f;background:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;perspective:1400px}
+.card{grid-column:span 2;padding:28px;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .25s ease-out,opacity .5s,scale .5s;min-height:340px}
+.card.big{grid-column:span 3;min-height:400px}
+.card.hide{display:none}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;transform:translateZ(30px)}
+.num{font-family:"JetBrains Mono";font-size:.78rem;color:var(--faint)}
+.tag{font-family:"JetBrains Mono";font-size:.72rem;padding:5px 10px;border-radius:999px;letter-spacing:.04em;background:rgba(104,225,253,.1);color:var(--cyan);border:1px solid rgba(104,225,253,.25)}
+.tag.v{background:rgba(167,139,250,.1);color:var(--violet);border-color:rgba(167,139,250,.3)}
+.tag.p{background:rgba(244,114,182,.1);color:var(--pink);border-color:rgba(244,114,182,.3)}
+.tag.l{background:rgba(163,230,53,.1);color:var(--lime);border-color:rgba(163,230,53,.3)}
+.card h3{font-size:1.5rem;margin-bottom:12px;transform:translateZ(40px)}
+.card.big h3{font-size:1.9rem}
+.card p{color:var(--muted);font-size:.95rem;transform:translateZ(20px)}
+.metric{margin:18px 0 6px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);transform:translateZ(35px)}
+.metric b{font-family:"Space Grotesk";font-size:1.5rem;display:block;line-height:1.1}
+.metric span{font-size:.82rem;color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px;transform:translateZ(25px)}
+.stack span{font-family:"JetBrains Mono";font-size:.7rem;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.06);color:#c8cee8}
+.links{display:flex;gap:10px;margin-top:18px;transform:translateZ(45px)}
+.links a{flex:1;text-align:center;padding:11px;border-radius:14px;font-size:.86rem;font-weight:600;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);transition:.25s}
+.links a:first-child{background:var(--ink);color:#05060f;border-color:var(--ink)}
+.links a:hover{transform:translateY(-2px)}
+@media (max-width:1000px){.card,.card.big{grid-column:span 3}}
+@media (max-width:680px){.grid{grid-template-columns:1fr}.card,.card.big{grid-column:auto;min-height:0}}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.skill{padding:28px}
+.skill h3{font-size:1.15rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.skill h3 i{font-style:normal;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.skill p{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pills span{font-size:.82rem;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+@media (max-width:900px){.skills{grid-template-columns:1fr}}
+
+/* marquee */
+.marquee{overflow:hidden;margin-top:60px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee div{display:flex;gap:46px;width:max-content;animation:mq 40s linear infinite;font-family:"Space Grotesk";font-size:clamp(1.6rem,4vw,2.8rem);font-weight:600;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.25)}
+.marquee div span:nth-child(odd){color:rgba(255,255,255,.85);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- journey ---------- */
+.timeline{margin-top:40px;display:grid;gap:18px;position:relative}
+.timeline::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--cyan),var(--violet),transparent)}
+.t{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start}
+.t .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;z-index:1}
+.t .box{padding:22px 26px}
+.t .box small{font-family:"JetBrains Mono";color:var(--cyan);font-size:.78rem}
+.t .box h3{font-size:1.25rem;margin:4px 0 6px}
+.t .box p{color:var(--muted);font-size:.95rem}
+
+/* ---------- contact ---------- */
+.contact{text-align:center;padding:80px 32px;margin-top:10px}
+.contact h2{font-size:clamp(2.4rem,7vw,5.4rem)}
+.contact .lead{margin:0 auto 34px}
+.contact .btns{justify-content:center}
+footer{text-align:center;color:var(--faint);font-size:.85rem;padding:40px 24px 60px}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .line span{transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav glass" aria-label="Main">
+  <a href="#top" class="brand"><i></i>Murendeni</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#journey">Journey</a></li>
+  </ul>
+  <a href="#contact" class="cta">Hire me</a>
+</nav>
+
+<header id="top">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Available for remote roles · South Africa</div>
+      <h1><span class="line"><span>Murendeni</span></span><span class="line"><span class="grad">Mulaudzi</span></span></h1>
+      <p class="role"><b>Junior Data Engineer</b> and Microsoft Certified Azure Data Engineer Associate. I build <span class="typed" id="typed">data pipelines</span></p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost glass" href="https://github.com/Khoro2001" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          GitHub</a>
+        <a class="btn ghost glass" href="https://www.linkedin.com/in/khoro-dev" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          LinkedIn</a>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <div class="portrait glass" id="portrait">
+        <div class="orbit"><b></b></div>
+        <div class="ph"><img src="assets/murendeni.jpg" alt="Portrait of Murendeni Mulaudzi" width="480" height="480"></div>
+        <div class="chip-float glass a"><span class="dot">☁️</span><div>Azure Data Engineer<small>Microsoft Certified</small></div></div>
+        <div class="chip-float glass b"><span class="dot">⚡</span><div>11 live projects<small>Real data · automated</small></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="scroll-cue">SCROLL<i></i></div>
+</header>
+
+<main>
+  <section style="padding-top:0;padding-bottom:0">
+    <div class="stats glass reveal">
+      <div class="stat"><b data-count="11">0</b><span>live projects, each with a public dashboard</span></div>
+      <div class="stat"><b><span data-count="21">0</span> ms</b><span>median fraud decision on 49,750 live payments</span></div>
+      <div class="stat"><b data-count="99441">0</b><span>real orders modelled in the Olist warehouse</span></div>
+      <div class="stat"><b>18/18</b><span>self-healing checks passed while under attack</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow">About</div>
+    <div class="about">
+      <div class="reveal">
+        <h2>I turn raw, messy data into <span class="grad">systems that run themselves.</span></h2>
+        <p class="lead">Every project here pulls real data, cleans it, tests it, models it and publishes it on a schedule, with no one pressing a button.</p>
+      </div>
+      <div class="about-card glass reveal">
+        <p>I'm a <b>Bachelor of Information Technology</b> student at <b>Belgium Campus iTversity</b> in Pretoria, and a <b>Microsoft Certified Azure Data Engineer Associate</b>.</p>
+        <p>My portfolio covers the whole data path: <b>ingestion pipelines</b>, <b>PostgreSQL and DuckDB warehouses</b>, <b>dbt models</b>, <b>Power BI as code</b>, <b>real-time streaming with Kafka</b>, and <b>Kubernetes platforms</b> that heal and redeploy themselves.</p>
+        <p>I pick problems that cost businesses real money, like late deliveries, fraud, wrong municipal bills and underpriced rentals, and I show the rand value of the fix.</p>
+        <ul class="facts">
+          <li><em>🎓</em><div>BIT, Belgium Campus iTversity<small>Pretoria · 2023 – 2026</small></div></li>
+          <li><em>☁️</em><div>Azure Data Engineer Associate<small>Microsoft Certified · 2025</small></div></li>
+          <li><em>🌍</em><div>Open to remote roles worldwide<small>Based in South Africa</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="eyebrow">Selected work</div>
+    <h2 class="reveal">Eleven projects. <span class="grad">All live.</span></h2>
+    <p class="lead reveal">Each one has a public dashboard that refreshes on its own through GitHub Actions. Open them and look around.</p>
+    <div class="filters reveal" role="tablist">
+      <button class="on" data-f="all">All</button>
+      <button data-f="eng">Data engineering</button>
+      <button data-f="db">Databases</button>
+      <button data-f="bi">Analytics &amp; BI</button>
+      <button data-f="ops">DevOps &amp; ML</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">Toolkit</div>
+    <h2 class="reveal">What I build with</h2>
+    <div class="skills">
+      <div class="skill glass reveal"><h3><i>🛠️</i>Data engineering</h3><p>Incremental loads, medallion layers, quality gates and scheduled pipelines.</p>
+        <div class="pills"><span>Python</span><span>pandas</span><span>SQL</span><span>dbt</span><span>DuckDB</span><span>Kafka</span><span>Redis</span><span>Azure</span><span>GitHub Actions</span></div></div>
+      <div class="skill glass reveal"><h3><i>🗄️</i>Databases</h3><p>Normalised schemas with business rules enforced inside the database.</p>
+        <div class="pills"><span>PostgreSQL 16</span><span>PL/pgSQL</span><span>Triggers</span><span>Row-level security</span><span>BRIN &amp; partial indexes</span><span>Materialized views</span></div></div>
+      <div class="skill glass reveal"><h3><i>📊</i>Analytics &amp; BI</h3><p>From statistical tests to dashboards that executives actually read.</p>
+        <div class="pills"><span>Power BI (PBIP)</span><span>DAX</span><span>TMDL</span><span>SciPy</span><span>Chart.js</span><span>Leaflet</span><span>Star schemas</span></div></div>
+      <div class="skill glass reveal"><h3><i>☸️</i>DevOps &amp; platform</h3><p>Infrastructure as code, GitOps and release gates that break things on purpose.</p>
+        <div class="pills"><span>Kubernetes</span><span>Terraform</span><span>Argo CD</span><span>Helm</span><span>Docker</span><span>Prometheus</span></div></div>
+      <div class="skill glass reveal"><h3><i>🧠</i>Machine learning</h3><p>Real-time scoring, drift detection and automatic retraining.</p>
+        <div class="pills"><span>LightGBM</span><span>scikit-learn</span><span>SHAP</span><span>FastAPI</span><span>PSI drift</span></div></div>
+      <div class="skill glass reveal"><h3><i>🔒</i>Security &amp; quality</h3><p>Tested, scanned and signed before anything ships.</p>
+        <div class="pills"><span>pytest</span><span>Trivy</span><span>SBOM (Syft)</span><span>cosign</span><span>OWASP WAF</span></div></div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+  </section>
+
+  <section id="journey">
+    <div class="eyebrow">Journey</div>
+    <h2 class="reveal">How I got here</h2>
+    <div class="timeline">
+      <div class="t reveal"><span class="dot glass">🎓</span><div class="box glass"><small>2023 – 2026</small><h3>Bachelor of Information Technology</h3><p>Belgium Campus iTversity, Pretoria. Programming, databases, systems and software engineering, including team-built web and Java applications.</p></div></div>
+      <div class="t reveal"><span class="dot glass">☁️</span><div class="box glass"><small>2025</small><h3>Microsoft Certified: Azure Data Engineer Associate</h3><p>Designing and building data storage, processing and pipelines on Microsoft Azure.</p></div></div>
+      <div class="t reveal"><span class="dot glass">📈</span><div class="box glass"><small>2026</small><h3>Public data portfolio, 11 projects</h3><p>One project per data role, from pipelines on Reserve Bank and Stats SA data to a real-time fraud platform and a self-healing Kubernetes store. Every one is automated and live.</p></div></div>
+      <div class="t reveal"><span class="dot glass">🚀</span><div class="box glass"><small>Next</small><h3>Your data team</h3><p>Looking for a junior data engineering role, working remotely from South Africa.</p></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact glass reveal">
+      <div class="eyebrow" style="justify-content:center">Let's talk</div>
+      <h2>Got data that needs <span class="grad">engineering?</span></h2>
+      <p class="lead">I'm open to junior data engineer, analytics engineer and BI roles. The fastest way to reach me is LinkedIn.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/khoro-dev" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        <a class="btn ghost glass" href="https://github.com/Khoro2001" target="_blank" rel="noopener">Browse my GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Murendeni Mulaudzi · Built with Three.js and a lot of glass</footer>
+
+<script>
+/* ---------------- projects data ---------------- */
+const GH='https://github.com/Khoro2001/', PG='https://khoro2001.github.io/';
+const projects=[
+ {slug:'realtime-fraud-detection-platform',title:'Real-Time Fraud Detection That Redeploys Itself',cat:['ops','eng'],tag:['Streaming + ML','p'],big:1,
+  desc:'Payments stream through Kafka and get a decision in milliseconds. When fraudsters change tactics, the platform spots the drift, retrains, commits the new model to Git and rolls it out with Argo CD.',
+  metric:['p50 21 ms · p99 68 ms','49,750 live payments; 90% of confirmed fraud value stopped'],
+  stack:['Kafka','Redis','LightGBM','FastAPI','PostgreSQL','Argo CD','Kubernetes']},
+ {slug:'self-healing-store-platform',title:'Self-Healing, Self-Defending Store Platform',cat:['ops'],tag:['DevOps','p'],big:1,
+  desc:'A Kubernetes platform that fixes its own outages, blocks attacks and writes its own incident reports. Every release is broken on purpose before it ships.',
+  metric:['18 / 18 checks passed','Crashes, memory leaks, full disks and attacks handled with no human'],
+  stack:['Terraform','Kubernetes','Prometheus','OWASP WAF','Trivy','cosign']},
+ {slug:'olist-customer-loss-analytics',title:'Why Are We Losing Customers?',cat:['bi','db','eng'],tag:['End to end','v'],
+  desc:'Database, pipeline, statistics and BI on 99,441 real Olist orders, showing how late deliveries destroy reviews and repeat purchases.',
+  metric:['26% fewer returning customers','after a late first order (p < 0.001)'],
+  stack:['PostgreSQL','Python','SciPy','Power BI']},
+ {slug:'municipal-bill-auditor',title:'Municipal Bill Auditor',cat:['eng','db'],tag:['Business tool','l'],
+  desc:'Reads digital and scanned municipal bills with OCR, checks them against published tariffs and meter readings, values each overcharge in rand and drafts the dispute.',
+  metric:['OCR → audit → dispute','Joburg and Cape Town bills, monthly'],
+  stack:['Tesseract','PostgreSQL','FastAPI','Docker','Power BI']},
+ {slug:'cape-town-short-stay-platform',title:'Cape Town Short-Stay CRM',cat:['eng','bi'],tag:['Data platform','']
+  ,desc:'A CRM for a rental management company, built on every Airbnb listing, calendar night and review in Cape Town. Finds underpriced homes and owners worth signing.',
+  metric:['27,760 listings','~R2.9 bn market modelled with SCD2 history'],
+  stack:['DuckDB','Python','Leaflet','Chart.js','Power BI']},
+ {slug:'sa-car-rental-database',title:'Car-Rental Operations Database',cat:['db'],tag:['Database dev','v'],
+  desc:'A PostgreSQL database that runs a car-rental company, with business rules enforced inside the database and two years of simulated operations.',
+  metric:['0 reconciliation errors','22,962 reservations, 21 tests, weekly rebuild'],
+  stack:['PostgreSQL 16','PL/pgSQL','Row-level security','pytest']},
+ {slug:'sa-rand-fx-pipeline',title:'Rand Exchange-Rate Pipeline',cat:['eng'],tag:['Pipeline',''],
+  desc:'Tracks the rand against nine currencies every weekday with incremental loads, bronze/silver/gold layers and nine data-quality gates.',
+  metric:['9 quality checks','Nothing publishes if one fails'],
+  stack:['Python','DuckDB','GitHub Actions','Power BI']},
+ {slug:'sa-retail-sales-dbt',title:'SA Retail Sales with dbt',cat:['eng','bi'],tag:['Analytics eng.',''],
+  desc:'Turns Stats SA\'s wide retail spreadsheet into a tested, documented dbt model with lineage, rebuilt each release.',
+  metric:['27 data tests','Docs and lineage published automatically'],
+  stack:['dbt','DuckDB','Python','Power BI']},
+ {slug:'sa-economy-tracker',title:'South African Economy Tracker',cat:['bi','eng'],tag:['BI','l'],
+  desc:'Inflation, rates, the rand and GDP from the Reserve Bank, refreshed weekly with a plain-English "what changed this month" summary.',
+  metric:['Weekly refresh','SARB API → star schema → Power BI'],
+  stack:['Python','pandas','Power BI','Chart.js']},
+ {slug:'sa-youth-unemployment',title:'Youth Unemployment in SA',cat:['bi'],tag:['Analysis','l'],
+  desc:'Parses Stats SA\'s Labour Force Survey workbook every quarter and rewrites a policy briefing automatically.',
+  metric:['47.3% youth unemployment','2026 Q3, from the official QLFS'],
+  stack:['Python','openpyxl','Power BI']},
+ {slug:'sa-municipal-finance-dashboard',title:'Municipal Finance Health',cat:['bi'],tag:['BI','l'],
+  desc:'Scores South Africa\'s municipalities on four financial health indicators from National Treasury data, with a traffic-light risk rating.',
+  metric:['257 municipalities','Healthy · Watch · At risk'],
+  stack:['Python','Treasury API','Power BI']},
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=projects.map((p,i)=>`
+ <article class="card glass reveal ${p.big?'big':''}" data-cat="${p.cat.join(' ')}">
+  <div class="top"><span class="num">${String(i+1).padStart(2,'0')} / ${projects.length}</span><span class="tag ${p.tag[1]}">${p.tag[0]}</span></div>
+  <h3>${p.title}</h3>
+  <p>${p.desc}</p>
+  <div class="metric"><b>${p.metric[0]}</b><span>${p.metric[1]}</span></div>
+  <div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
+  <div class="links"><a href="${PG+p.slug}/" target="_blank" rel="noopener">Live dashboard ↗</a><a href="${GH+p.slug}" target="_blank" rel="noopener">Code</a></div>
+ </article>`).join('');
+
+/* filters */
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.cat.includes(f)));
+});
+
+/* marquee */
+const words=['Python','PostgreSQL','Kafka','dbt','Azure','Power BI','Kubernetes','DuckDB','Terraform','Argo CD','FastAPI','LightGBM'];
+document.getElementById('mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* typed text */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phrases=['data pipelines','PostgreSQL warehouses','real-time fraud systems','self-healing platforms','Power BI dashboards'];
+const tEl=document.getElementById('typed');
+if(!reduce){let pi=0,ci=phrases[0].length,del=true;
+  (function tick(){const w=phrases[pi];
+    ci+=del?-1:1;tEl.textContent=w.slice(0,ci)||'​';
+    let d=del?35:70;
+    if(!del&&ci===w.length){del=true;d=1800}
+    else if(del&&ci===0){del=false;pi=(pi+1)%phrases.length;d=300}
+    setTimeout(tick,d)})();}
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const end=+e.target.dataset.count,t0=performance.now(),dur=1600;
+  (function step(t){const k=Math.min(1,(t-t0)/dur),v=Math.round(end*(1-Math.pow(1-k,3)));
+    e.target.textContent=v.toLocaleString('en-ZA');if(k<1)requestAnimationFrame(step)})(t0);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* specular sheen + 3D tilt */
+const fine=matchMedia('(pointer:fine)').matches;
+document.addEventListener('pointermove',e=>{
+  document.querySelectorAll('.glass').forEach(g=>{const r=g.getBoundingClientRect();
+    g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')});
+},{passive:true});
+function tilt(el,max){if(!fine||reduce)return;
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`rotateX(${-y*max}deg) rotateY(${x*max}deg)`});
+  el.addEventListener('pointerleave',()=>el.style.transform='')}
+document.querySelectorAll('.card').forEach(c=>tilt(c,9));
+tilt(document.getElementById('portrait'),14);
+
+/* active nav */
+const links=[...document.querySelectorAll('.nav ul a')];
+addEventListener('scroll',()=>{let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './vendor/RoomEnvironment.js';
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=innerWidth<760;
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100);
+camera.position.set(0,0,9);
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+
+/* soft coloured glows behind the glass, so the transmission has colour to bend */
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+  const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.45)');r.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+const gt=glowTex();
+const orbs=new THREE.Group();scene.add(orbs);
+[[0x4f46e5,-2.4,1.4],[0xd946ef,2.6,-1.2],[0x06b6d4,.4,-2.4],[0x22d3ee,2.8,2]].forEach(([c,x,y])=>{
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,color:c,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));
+  s.position.set(x,y,-5);s.scale.setScalar(5.5);orbs.add(s);
+  const l=new THREE.PointLight(c,30,20);l.position.set(x,y,-1);scene.add(l);
+});
+
+const glassMat=new THREE.MeshPhysicalMaterial({
+  color:0xffffff,metalness:0,roughness:.05,transmission:1,thickness:1.6,ior:1.45,
+  iridescence:1,iridescenceIOR:1.3,iridescenceThicknessRange:[120,620],
+  clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.4,
+});
+
+/* liquid blob */
+const blobGeo=new THREE.IcosahedronGeometry(1.7,small?18:36);
+const base=blobGeo.attributes.position.array.slice();
+const blob=new THREE.Mesh(blobGeo,glassMat);scene.add(blob);
+
+/* orbiting torus knot + small rings: "data in motion" */
+const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.42,.14,160,24),glassMat);scene.add(knot);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.7,.025,16,200),new THREE.MeshBasicMaterial({color:0x68e1fd,transparent:true,opacity:.45}));
+ring.rotation.x=1.2;scene.add(ring);
+const ring2=ring.clone();ring2.material=ring.material.clone();ring2.material.color.set(0xa78bfa);ring2.scale.setScalar(1.18);ring2.rotation.set(1.9,.4,0);scene.add(ring2);
+
+/* particle field */
+const N=small?500:1400,pts=new Float32Array(N*3);
+for(let i=0;i<N;i++){const r=4+Math.random()*9,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);
+  pts.set([r*Math.sin(p)*Math.cos(t),r*Math.sin(p)*Math.sin(t),r*Math.cos(p)-3],i*3)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pts,3));
+const stars=new THREE.Points(pg,new THREE.PointsMaterial({size:.035,color:0xcfe8ff,transparent:true,opacity:.8}));
+scene.add(stars);
+
+const group=new THREE.Group();scene.add(group);
+[blob,knot,ring,ring2].forEach(o=>group.add(o));
+
+function layout(){
+  const w=innerWidth;
+  if(w<600){group.position.set(1.5,2.6,-3);group.scale.setScalar(.6);orbs.position.set(1,2,0)}
+  else if(w<900){group.position.set(1.6,1.8,-2);group.scale.setScalar(.7);orbs.position.set(1,1,0)}
+  else{group.position.set(2.7,0,-.5);group.scale.setScalar(.92);orbs.position.set(2,0,0)}
+}
+layout();
+
+let mx=0,my=0,sy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+addEventListener('scroll',()=>{sy=scrollY/innerHeight},{passive:true});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);layout()});
+
+const pos=blobGeo.attributes.position,v=new THREE.Vector3();
+function wobble(t){
+  for(let i=0;i<pos.count;i++){
+    v.set(base[i*3],base[i*3+1],base[i*3+2]).normalize();
+    const n=Math.sin(v.x*2.1+t*1.1)*Math.cos(v.y*2.3+t*.9)*.18+Math.sin(v.z*3.2+t*1.4)*.09+Math.sin((v.x+v.y)*4+t*2)*.04;
+    v.multiplyScalar(1.7*(1+n));
+    pos.setXYZ(i,v.x,v.y,v.z);
+  }
+  pos.needsUpdate=true;blobGeo.computeVertexNormals();
+}
+
+const clock=new THREE.Clock();
+let visible=true;document.addEventListener('visibilitychange',()=>visible=!document.hidden);
+function frame(){
+  requestAnimationFrame(frame);
+  if(!visible)return;
+  const t=clock.getElapsedTime();
+  if(!reduce)wobble(t*.8);
+  blob.rotation.y=t*.12;blob.rotation.x=Math.sin(t*.2)*.2;
+  knot.position.set(Math.cos(t*.6)*2.5,Math.sin(t*.9)*.9,Math.sin(t*.6)*1.4);
+  knot.rotation.set(t*.7,t*.5,0);
+  ring.rotation.z=t*.15;ring2.rotation.z=-t*.11;
+  stars.rotation.y=t*.02+mx*.2;stars.rotation.x=my*.15;
+  group.rotation.y+=((mx*.6)-group.rotation.y)*.05;
+  group.rotation.x+=((my*.4)-group.rotation.x)*.05;
+  const k=Math.min(sy,2.5);
+  camera.position.z=9+k*2.2;camera.position.y=-k*.8;
+  canvas.style.opacity=String(Math.max(.25,(innerWidth<600?.7:1)-k*.35));
+  orbs.rotation.z=t*.05;
+  renderer.render(scene,camera);
+}
+frame();
+</script>
+</body>
+</html>
