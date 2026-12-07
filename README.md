@@ -10,9 +10,9 @@ The site brings together my 11 live data projects (data engineering, database de
 
 | Area | Tools |
 |---|---|
-| 3D scene | Three.js (MeshPhysicalMaterial with transmission and iridescence, morphing glass blob, particle field) |
+| 3D scene | Three.js: an isometric data pipeline (sources → ingest chip → bronze/silver/gold warehouse → dashboard and ML model) with data packets moving through the pipes, soft shadows and drag-to-rotate |
 | Interface | HTML, CSS and JavaScript, no framework or build step |
-| Effects | Liquid-glass panels (backdrop blur, refractive rims, pointer-following highlights), 3D card tilt, scroll reveals, animated counters |
+| Design | Clean dark theme with one accent colour, Geist and Geist Mono type, frosted-glass panels, monitoring-style metric tiles, pipeline chips on every project card, 3D card tilt and scroll reveals |
 | Accessibility | Respects `prefers-reduced-motion`, semantic sections, responsive down to small phones |
 | Hosting | GitHub Pages |
 
@@ -25,7 +25,8 @@ murendeni-mulaudzi/
 │   └── murendeni.jpg     # profile photo
 ├── vendor/
 │   ├── three.module.min.js   # Three.js r164
-│   └── RoomEnvironment.js    # environment lighting for the glass
+│   ├── RoomEnvironment.js    # environment lighting
+│   └── RoundedBoxGeometry.js # rounded blocks for the 3D scene
 └── README.md
 ```
 
