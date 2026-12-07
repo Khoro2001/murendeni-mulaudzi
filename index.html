@@ -183,7 +183,8 @@ h2 .dim{color:var(--faint)}
 .kv{display:grid;font-family:"Geist Mono",monospace;font-size:.8rem}
 .kv div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .kv span{color:var(--faint)}
-.kv b{font-weight:500;text-align:right}
+.kv b{font-weight:500;text-align:right;max-width:70%;overflow-wrap:anywhere}
+@media(max-width:560px){.kv div{flex-direction:column;gap:2px}.kv b{text-align:left;max-width:none}}
 .story{padding:30px}
 .story p{color:var(--muted);margin-bottom:14px;font-size:1.02rem}
 .story p b{color:var(--ink);font-weight:500}
@@ -203,6 +204,34 @@ h2 .dim{color:var(--faint)}
 .term{display:inline-block;margin-bottom:26px;font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted);padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
 .term b{color:var(--mint);font-weight:500}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:34px 0 50px;color:var(--faint);font-family:"Geist Mono",monospace;font-size:.76rem;border-top:1px solid var(--line);margin-top:60px}
+
+
+/* ---------- phones ---------- */
+@media(max-width:600px){
+  .wrap{padding:0 18px}
+  section.wrap{padding-top:72px;padding-bottom:72px}
+  .hero{padding-top:84px;gap:22px}
+  .stage{height:300px;border-radius:22px}
+  .hud.tl{display:none}
+  .hud.tr{top:14px;right:16px;font-size:.66rem}
+  .who{font-size:.82rem;margin-bottom:20px}
+  .sub{font-size:1rem;margin:20px 0 26px}
+  .btns .btn{flex:1 1 auto;justify-content:center}
+  .btns .btn.primary{flex-basis:100%}
+  .meta{gap:18px 26px;margin-top:32px}
+  .tiles,.layers,.about{margin-top:32px}
+  .grid{margin-top:28px}
+  .filters{width:100%}
+  .filters button{flex:1 1 auto}
+  .card{padding:20px}
+  .card.big h3{font-size:1.35rem}
+  .tl div{grid-template-columns:1fr;gap:4px}
+  .story,.id-card{padding:22px}
+  .cta{padding:48px 20px}
+  .term{font-size:.72rem}
+  .nav{padding:8px 8px 8px 16px}
+  .status{font-size:.72rem;padding:8px 11px}
+}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),border-color .3s}
@@ -240,7 +269,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
       </div>
       <div class="meta">
         <div>Based in<b>South Africa · Remote</b></div>
-        <div>Certified<b>Azure Data Engineer</b></div>
+        <div>Certified<b>Azure Data Engineer Associate</b></div>
         <div>Shipped<b>11 live projects</b></div>
       </div>
     </div>
@@ -325,8 +354,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
         <div class="kv">
           <div><span>location</span><b>South Africa</b></div>
           <div><span>work_mode</span><b>Remote, worldwide</b></div>
-          <div><span>degree</span><b>BIT, Belgium Campus</b></div>
-          <div><span>certification</span><b>Azure DE Associate</b></div>
+          <div><span>degree</span><b>Bachelor of Information Technology, Belgium Campus iTversity</b></div>
+          <div><span>certification</span><b>Microsoft Certified: Azure Data Engineer Associate</b></div>
           <div><span>github</span><b><a href="https://github.com/Khoro2001" target="_blank" rel="noopener">Khoro2001 ↗</a></b></div>
         </div>
       </div>
@@ -565,7 +594,7 @@ const accent2=new THREE.PointLight(AMBER,10,8);accent2.position.set(7,2.2,1.5);w
 
 /* sizing */
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);
-  const a=w/h, view=a<1?(w<500?19:17.5):14;
+  const a=w/h, view=a<1?(w<500?17:17.5):(w<500?17.5:14);
   if(a>=1){cam.left=-view*a/2;cam.right=view*a/2;cam.top=view/2;cam.bottom=-view/2}
   else{cam.left=-view/2;cam.right=view/2;cam.top=view/a/2;cam.bottom=-view/a/2}
   cam.updateProjectionMatrix()}
