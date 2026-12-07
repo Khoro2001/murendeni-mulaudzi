@@ -205,6 +205,9 @@ h2 .dim{color:var(--faint)}
 .term b{color:var(--mint);font-weight:500}
 .mail{display:inline-block;margin-top:22px;font-family:"Geist Mono",monospace;font-size:.9rem;color:var(--muted);border-bottom:1px dashed var(--line2);padding-bottom:2px;transition:.2s}
 .mail:hover{color:var(--mint);border-color:var(--mint)}
+.mailrow{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px}.mailrow .mail{margin:0}
+.copy{font:inherit;font-family:"Geist Mono",monospace;font-size:.72rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:8px;padding:5px 10px;cursor:pointer;transition:.2s}.copy:hover{color:var(--ink)}.copy.ok{color:var(--mint);border-color:var(--mint)}
+.badge-new{font-family:"Geist Mono",monospace;font-size:.66rem;color:#000;background:var(--amber);padding:2px 7px;border-radius:6px;margin-left:8px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:34px 0 50px;color:var(--faint);font-family:"Geist Mono",monospace;font-size:.76rem;border-top:1px solid var(--line);margin-top:60px}
 
 
@@ -272,7 +275,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
       <div class="meta">
         <div>Based in<b>South Africa · Remote</b></div>
         <div>Certified<b>Azure Data Engineer Associate</b></div>
-        <div>Shipped<b>11 live projects</b></div>
+        <div>Shipped<b><span class="pcount">11</span> live projects</b></div>
       </div>
     </div>
     <div class="stage panel" id="stage">
@@ -308,7 +311,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <div class="bar">
       <div>
         <div class="label">02 <span>/ select * from projects</span></div>
-        <h2 class="reveal">Eleven projects. <span class="dim">All live, all automated.</span></h2>
+        <h2 class="reveal"><span class="pword">Eleven</span> projects. <span class="dim">All live, all automated.</span></h2>
       </div>
       <div class="filters reveal" role="tablist" aria-label="Filter projects">
         <button class="on" data-f="all">all</button>
@@ -367,7 +370,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
         <div class="tl">
           <div><small>2023–26</small><p><b>Bachelor of Information Technology</b><span>Belgium Campus iTversity, Pretoria</span></p></div>
           <div><small>2025</small><p><b>Microsoft Certified: Azure Data Engineer Associate</b><span>Data storage, processing and pipelines on Azure</span></p></div>
-          <div><small>2026</small><p><b>11-project public data portfolio</b><span>Pipelines, databases, BI, streaming ML and DevOps, all live</span></p></div>
+          <div><small>2026</small><p><b><span class="pcount">11</span>-project public data portfolio</b><span>Pipelines, databases, BI, streaming ML and DevOps, all live</span></p></div>
         </div>
       </div>
     </div>
@@ -379,14 +382,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
       <h2>Let's build your <span style="color:var(--mint)">data platform.</span></h2>
       <p class="lead">Open to junior data engineer, analytics engineer and BI roles. Email me or send a message on LinkedIn.</p>
       <div class="btns">
-        <a class="btn primary" href="mailto:khorodev@gmail.com?subject=Data%20engineering%20role">
+        <a class="btn primary js-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khorodev@gmail.com&amp;su=Data%20engineering%20role" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/khoro-dev" target="_blank" rel="noopener">Message me on LinkedIn</a>
         <a class="btn" href="https://github.com/Khoro2001" target="_blank" rel="noopener">Browse GitHub</a>
       </div>
-      <a class="mail mono" href="mailto:khorodev@gmail.com">khorodev@gmail.com</a>
+      <div class="mailrow"><a class="mail js-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khorodev@gmail.com&amp;su=Data%20engineering%20role" target="_blank" rel="noopener">khorodev@gmail.com</a><button class="copy" id="copy" type="button" aria-label="Copy email address">copy</button></div>
     </div>
-    <footer><span>© <span id="yr"></span> Murendeni Mulaudzi</span><span><a href="mailto:khorodev@gmail.com">khorodev@gmail.com</a> · built with three.js · hosted on GitHub Pages</span></footer>
+    <footer><span>© <span id="yr"></span> Murendeni Mulaudzi</span><span><a class="js-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khorodev@gmail.com&amp;su=Data%20engineering%20role" target="_blank" rel="noopener">khorodev@gmail.com</a> · built with three.js · hosted on GitHub Pages</span></footer>
   </section>
 </main>
 
@@ -439,16 +442,62 @@ const projects=[
   kpi:['257','municipalities scored'],stack:['Python','Treasury API','Power BI']},
 ];
 const grid=document.getElementById('grid');
-grid.innerHTML=projects.map((p,i)=>`
-<article class="card panel reveal ${p.big?'big':''}" data-cat="${p.cat}">
-  <div class="pipe">${p.pipe.map(s=>`<span>${s}</span>`).join('<em>→</em>')}</div>
-  <div class="row"><span class="id">p_${String(i+1).padStart(2,'0')}</span><span class="live">live</span></div>
-  <h3>${p.title}</h3>
-  <p>${p.desc}</p>
-  <div class="kpi"><b>${p.kpi[0]}</b><span>${p.kpi[1]}</span></div>
-  <div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
-  <div class="links"><a href="${PG+p.slug}/" target="_blank" rel="noopener">Live dashboard ↗</a><a href="${GH+p.slug}" target="_blank" rel="noopener">Source</a></div>
-</article>`).join('');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cardHTML=(p,i)=>`
+<article class="card panel reveal ${p.big?'big':''}" data-cat="${esc(p.cat)}">
+  <div class="pipe">${p.pipe.map(s=>`<span>${esc(s)}</span>`).join('<em>→</em>')}</div>
+  <div class="row"><span class="id">p_${String(i+1).padStart(2,'0')}${p.isNew?'<span class="badge-new">new</span>':''}</span><span class="live">${p.live?'live':'repo'}</span></div>
+  <h3>${esc(p.title)}</h3>
+  <p>${esc(p.desc)}</p>
+  <div class="kpi"><b>${esc(p.kpi[0])}</b><span>${esc(p.kpi[1])}</span></div>
+  <div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+  <div class="links">${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">Live dashboard ↗</a>`:''}<a href="${GH+esc(p.slug)}" target="_blank" rel="noopener">Source</a></div>
+</article>`;
+projects.forEach(p=>p.live=PG+p.slug+'/');
+let shown=projects.slice();
+const WORDS=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
+function render(){
+  grid.innerHTML=shown.map(cardHTML).join('');
+  document.querySelectorAll('.pcount').forEach(e=>e.textContent=shown.length);
+  document.querySelectorAll('.pword').forEach(e=>e.textContent=WORDS[shown.length]||shown.length);
+  const f=document.querySelector('.filters button.on');if(f)f.click();
+  if(window.wireCards)wireCards();
+}
+render();
+
+/* New repos on GitHub appear here automatically.
+   Shown: public, non-fork repos created after this portfolio, or any repo with the topic "portfolio".
+   Hidden: repos with the topic "hide-from-portfolio". */
+const CURATED=new Set(projects.map(p=>p.slug.toLowerCase()).concat(['murendeni-mulaudzi']));
+const SINCE='2026-12-08T00:00:00Z';
+const CAT={eng:['data-engineering','etl','elt','pipeline','data-pipeline','airflow','kafka','spark','streaming','dbt','duckdb'],
+  db:['database','postgresql','postgres','sql','sql-server','mysql','plpgsql'],
+  bi:['power-bi','powerbi','analytics','dashboard','business-intelligence','bi','data-analysis','tableau'],
+  ops:['devops','kubernetes','docker','terraform','machine-learning','ml','mlops','ai']};
+const NAMES={postgresql:'PostgreSQL',postgres:'PostgreSQL','power-bi':'Power BI',powerbi:'Power BI',dbt:'dbt',duckdb:'DuckDB',sql:'SQL','sql-server':'SQL Server',mysql:'MySQL',etl:'ETL',elt:'ELT',api:'API',fastapi:'FastAPI',pyspark:'PySpark',kafka:'Kafka',airflow:'Airflow',azure:'Azure',aws:'AWS',gcp:'GCP',ml:'ML',ai:'AI',mlops:'MLOps',devops:'DevOps',kubernetes:'Kubernetes',docker:'Docker',terraform:'Terraform','machine-learning':'Machine learning','data-engineering':'Data engineering',python:'Python',javascript:'JavaScript',typescript:'TypeScript'};
+const pretty=n=>NAMES[n.toLowerCase()]||n.replace(/[-_]+/g,' ').replace(/\bsa\b/gi,'SA').replace(/^./,c=>c.toUpperCase());
+async function loadNew(){
+  try{
+    const r=await fetch('https://api.github.com/users/Khoro2001/repos?per_page=100&sort=created&direction=desc',{headers:{Accept:'application/vnd.github+json'}});
+    if(!r.ok)return;
+    const repos=await r.json();
+    const fresh=repos.filter(x=>!x.fork&&!x.archived&&!x.private&&!CURATED.has(x.name.toLowerCase())
+      &&!(x.topics||[]).includes('hide-from-portfolio')
+      &&(x.created_at>=SINCE||(x.topics||[]).includes('portfolio')))
+      .map(x=>{const t=(x.topics||[]).filter(k=>k!=='portfolio');
+        const cats=Object.keys(CAT).filter(c=>t.some(k=>CAT[c].includes(k)));
+        const live=x.homepage||(x.has_pages?PG+x.name+'/':'');
+        const d=new Date(x.created_at).toLocaleDateString('en-ZA',{month:'short',year:'numeric'});
+        return {slug:x.name,isNew:true,cat:(cats.length?cats:['eng']).join(' '),title:pretty(x.name),
+          pipe:(t.length?t.slice(0,4):[x.language||'code']).map(pretty),
+          desc:x.description||'A new project. Open the repository to see what it does and how it is built.',
+          kpi:['New',`added ${d}`],stack:[x.language,...t.slice(0,5).map(pretty)].filter(Boolean),live}});
+    if(!fresh.length)return;
+    shown=[...projects.slice(0,2),...fresh,...projects.slice(2)];
+    render();
+    grid.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  }catch(e){}
+}
 
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
@@ -466,9 +515,13 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   const end=+e.target.dataset.count,t0=performance.now();
   (function s(t){const k=Math.min(1,(t-t0)/1500);e.target.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString('en-ZA');if(k<1)requestAnimationFrame(s)})(t0)}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-if(fine&&!reduce)document.querySelectorAll('.card').forEach(el=>{
+window.wireCards=()=>{grid.querySelectorAll('.card').forEach(el=>{io.observe(el);if(!fine||reduce)return;
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateX(${-y*6}deg) rotateY(${x*6}deg)`});
-  el.addEventListener('pointerleave',()=>el.style.transform='')});
+  el.addEventListener('pointerleave',()=>el.style.transform='')});};
+wireCards();loadNew();
+/* email: Gmail on computers, the phone's mail app on phones */
+if(matchMedia('(pointer:coarse)').matches)document.querySelectorAll('.js-mail').forEach(a=>{a.href='mailto:khorodev@gmail.com?subject=Data%20engineering%20role';a.removeAttribute('target')});
+const cp=document.getElementById('copy');cp.onclick=async()=>{try{await navigator.clipboard.writeText('khorodev@gmail.com')}catch(e){const t=document.createElement('textarea');t.value='khorodev@gmail.com';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}cp.textContent='copied ✓';cp.classList.add('ok');setTimeout(()=>{cp.textContent='copy';cp.classList.remove('ok')},2000)};
 const links=[...document.querySelectorAll('.nav ul a')];
 addEventListener('scroll',()=>{let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
   links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur))},{passive:true});

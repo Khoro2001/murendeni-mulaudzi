@@ -30,6 +30,16 @@ murendeni-mulaudzi/
 └── README.md
 ```
 
+## New projects appear automatically
+
+When the page loads it asks the GitHub API for the public repositories on [Khoro2001](https://github.com/Khoro2001) and adds new ones as project cards. The project counts on the page update to match.
+
+- **Shown:** public repositories (not forks or archived) created after 8 December 2026, and any older repository with the topic `portfolio`.
+- **Hidden:** any repository with the topic `hide-from-portfolio`.
+- **Card content:** the repository's description, its language and topics (the topics also set the filter, e.g. `data-engineering`, `postgresql`, `power-bi`, `kubernetes`), and its website. The *Live dashboard* button links to the repo's Website field or its GitHub Pages site.
+
+The 11 main projects are written by hand in `index.html`, so they keep their pipeline, key result and stack.
+
 ## Contact
 
 - Email: [khorodev@gmail.com](mailto:khorodev@gmail.com)
