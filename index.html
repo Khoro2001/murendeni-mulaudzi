@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Murendeni Mulaudzi · Data Engineer</title>
-<meta name="description" content="Murendeni Mulaudzi: Junior Data Engineer and Microsoft Certified Azure Data Engineer Associate. 11 live data engineering, database, BI and DevOps projects built on real data.">
+<meta name="description" content="Murendeni Mulaudzi: Junior Data Engineer and Microsoft Certified Azure Data Engineer Associate. 14 live projects: data engineering, databases, BI, DevOps, and full-stack and computer-vision apps.">
 <meta name="theme-color" content="#0a0b0d">
 <meta property="og:title" content="Murendeni Mulaudzi · Data Engineer">
-<meta property="og:description" content="Pipelines, warehouses, real-time streaming and self-healing platforms. 11 live projects on real data.">
+<meta property="og:description" content="Pipelines, warehouses, real-time streaming and self-healing platforms. 14 live projects, from data pipelines to full-stack apps.">
 <meta property="og:image" content="assets/murendeni.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0d'/%3E%3Cpath d='M14 44V20l9 12 9-12v24M38 44V20l6 8 6-8v24' stroke='%233df5c0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -311,7 +311,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <div class="bar">
       <div>
         <div class="label">02 <span>/ select * from projects</span></div>
-        <h2 class="reveal"><span class="pword">Eleven</span> projects. <span class="dim">All live, all automated.</span></h2>
+        <h2 class="reveal"><span class="pword">Eleven</span> projects. <span class="dim">All live, all on GitHub.</span></h2>
       </div>
       <div class="filters reveal" role="tablist" aria-label="Filter projects">
         <button class="on" data-f="all">all</button>
@@ -319,6 +319,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
         <button data-f="db">databases</button>
         <button data-f="bi">analytics</button>
         <button data-f="ops">devops / ml</button>
+        <button data-f="apps">software</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -440,6 +441,18 @@ const projects=[
   pipe:['Treasury API','Scoring','Risk flags','Power BI'],
   desc:'Scores municipalities on four financial health indicators with a traffic-light risk rating.',
   kpi:['257','municipalities scored'],stack:['Python','Treasury API','Power BI']},
+ {slug:'uniclean-inventory-system',cat:'apps db',title:'University cleaning store inventory',liveLabel:'Project page',
+  pipe:['Delivery','Stock','Issue','Reports'],
+  desc:'A Java web app that runs a cleaning store: stock in from suppliers, issues to cleaners that can never oversell, low-stock alerts, CSV import and four reports.',
+  kpi:['0 oversells','12 parallel issues on 5 items, exactly 5 succeed'],stack:['Java 21','Jakarta Servlets','JSP','PostgreSQL','Docker']},
+ {slug:'campuslearn-lms',cat:'apps db',title:'CampusLearn learning management system',liveLabel:'Live demo',
+  pipe:['React','Auth API','Course API','SQL Server'],
+  desc:'Students enrol and follow their coursework, lecturers run their courses and class lists, and admins see the whole campus. Two Node.js services on one SQL Server database.',
+  kpi:['3 roles','student, lecturer and admin'],stack:['React','Node.js','Express','SQL Server','JWT','Docker']},
+ {slug:'ai-dartboard-scorer',cat:'apps ops',title:'DartVision: AI dart scoring from a webcam',liveLabel:'Open the app',
+  pipe:['Webcam','Calibrate','Detect','Score'],
+  desc:'A webcam on a tripod scores every dart by itself. Board calibration, frame differencing and tip detection written from scratch, with 501, 301 and Cricket.',
+  kpi:['4 taps','to calibrate any regulation board'],stack:['JavaScript','Computer vision','React','WebRTC','Vitest']},
 ];
 const grid=document.getElementById('grid');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -451,7 +464,7 @@ const cardHTML=(p,i)=>`
   <p>${esc(p.desc)}</p>
   <div class="kpi"><b>${esc(p.kpi[0])}</b><span>${esc(p.kpi[1])}</span></div>
   <div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
-  <div class="links">${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">Live dashboard ↗</a>`:''}<a href="${GH+esc(p.slug)}" target="_blank" rel="noopener">Source</a></div>
+  <div class="links">${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel||'Live dashboard')} ↗</a>`:''}<a href="${GH+esc(p.slug)}" target="_blank" rel="noopener">Source</a></div>
 </article>`;
 projects.forEach(p=>p.live=PG+p.slug+'/');
 let shown=projects.slice();
@@ -468,7 +481,7 @@ render();
 /* New repos on GitHub appear here automatically.
    Shown: public, non-fork repos created after this portfolio, or any repo with the topic "portfolio".
    Hidden: repos with the topic "hide-from-portfolio". */
-const CURATED=new Set(projects.map(p=>p.slug.toLowerCase()).concat(['murendeni-mulaudzi']));
+const CURATED=new Set(projects.map(p=>p.slug.toLowerCase()).concat(['murendeni-mulaudzi','campuslearn-web-appliction','ai-dartboard-detction','java-project-university-cleaning-inventory-issuance-system']));
 const SINCE='2026-12-08T00:00:00Z';
 const CAT={eng:['data-engineering','etl','elt','pipeline','data-pipeline','airflow','kafka','spark','streaming','dbt','duckdb'],
   db:['database','postgresql','postgres','sql','sql-server','mysql','plpgsql'],

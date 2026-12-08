@@ -4,7 +4,7 @@ Personal portfolio of **Murendeni Mulaudzi**, Junior Data Engineer and Microsoft
 
 🔗 **Live site:** https://khoro2001.github.io/murendeni-mulaudzi/
 
-The site brings together my 11 live data projects (data engineering, database development, analytics and BI, DevOps and real-time machine learning), each linked to its public dashboard and source code.
+The site brings together my 14 live projects, each linked to its live page and source code: 11 data projects (data engineering, database development, analytics and BI, DevOps and real-time machine learning) and 3 software projects (a Java inventory system, a learning management system and a computer-vision dart scorer).
 
 ## Tech stack
 
@@ -38,7 +38,7 @@ When the page loads it asks the GitHub API for the public repositories on [Khoro
 - **Hidden:** any repository with the topic `hide-from-portfolio`.
 - **Card content:** the repository's description, its language and topics (the topics also set the filter, e.g. `data-engineering`, `postgresql`, `power-bi`, `kubernetes`), and its website. The *Live dashboard* button links to the repo's Website field or its GitHub Pages site.
 
-The 11 main projects are written by hand in `index.html`, so they keep their pipeline, key result and stack.
+The 14 main projects are written by hand in `index.html`, so they keep their pipeline, key result and stack.
 
 ## Contact
 
