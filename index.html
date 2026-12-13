@@ -441,7 +441,7 @@ const projects=[
   pipe:['Treasury API','Scoring','Risk flags','Power BI'],
   desc:'Scores municipalities on four financial health indicators with a traffic-light risk rating.',
   kpi:['257','municipalities scored'],stack:['Python','Treasury API','Power BI']},
- {slug:'uniclean-inventory-system',cat:'apps db',title:'University cleaning store inventory',liveLabel:'Project page',
+ {slug:'uniclean-inventory-system',cat:'apps db',title:'University cleaning store inventory',liveLabel:'Open the app',liveUrl:'https://uniclean.onrender.com/',
   pipe:['Delivery','Stock','Issue','Reports'],
   desc:'A Java web app that runs a cleaning store: stock in from suppliers, issues to cleaners that can never oversell, low-stock alerts, CSV import and four reports.',
   kpi:['0 oversells','12 parallel issues on 5 items, exactly 5 succeed'],stack:['Java 21','Jakarta Servlets','JSP','PostgreSQL','Docker']},
@@ -466,7 +466,7 @@ const cardHTML=(p,i)=>`
   <div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
   <div class="links">${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel||'Live dashboard')} ↗</a>`:''}<a href="${GH+esc(p.slug)}" target="_blank" rel="noopener">Source</a></div>
 </article>`;
-projects.forEach(p=>p.live=PG+p.slug+'/');
+projects.forEach(p=>p.live=p.liveUrl||PG+p.slug+'/');
 let shown=projects.slice();
 const WORDS=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
 function render(){
